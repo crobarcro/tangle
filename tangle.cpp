@@ -5603,6 +5603,9 @@ int tangle_mesh_fem(const FemProblem& problem, const MeshOptions& options,
                     Mesh& outMesh)
 {
     std::ostringstream buffer;
+    // Preserve every binary64 field through the shared FEMM text reader.
+    // Six significant digits can break rotationally matched boundaries.
+    buffer.precision(std::numeric_limits<double>::max_digits10);
     writeFemStream(problem, buffer);
     std::istringstream input(buffer.str());
 
